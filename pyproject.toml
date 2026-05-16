@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zomato-recsys"
+version = "0.1.0"
+description = "AI-assisted restaurant discovery (Zomato-inspired learning project)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "datasets>=3.0.0",
+  "fastapi>=0.115.0",
+  "huggingface_hub>=0.24.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.0.0",
+  "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+streamlit = ["streamlit>=1.32.0"]
+
+[project.scripts]
+zomato-recsys = "zomato_recsys.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zomato_recsys = ["api/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: downloads or reads Hugging Face dataset (network or warm cache)",
+]

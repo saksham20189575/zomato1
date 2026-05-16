@@ -1,0 +1,13 @@
+{
+  "_comment": "Maps canonical Restaurant field names to Hugging Face column names on the train split.",
+  "fields": {
+    "name": "name",
+    "city": "listed_in(city)",
+    "area": "location",
+    "cuisines": "cuisines",
+    "aggregate_rating": "rate",
+    "cost_for_two": "approx_cost(for two people)",
+    "url": "url",
+    "address": "address"
+  }
+}

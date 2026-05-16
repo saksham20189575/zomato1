@@ -1,0 +1,54 @@
+# Application configuration (no secrets). Paths are relative to repository root.
+# See docs/architecture.md §8 and docs/implementation-plan.md Phase 0–1.
+
+[dataset]
+# Hugging Face dataset id (architecture §4.1).
+id = "ManikaSaini/zomato-restaurant-recommendation"
+# Pinned git revision on the Hub for reproducible loads (problem statement success criteria).
+revision = "5738e9eda2fad49ad51c6e0ed26e761d9b947133"
+
+[mapping]
+# Hub columns → canonical Restaurant (architecture §5). Filled in Phase 1.
+path = "config/column_mapping.json"
+
+[budget]
+# Fixed INR-style bands on ``cost_for_two`` (dataset field). See docs/decisions.md Phase 2.
+policy = "fixed_bands"
+low_max = 600
+medium_max = 1200
+note = "low: 0–low_max; medium: (low_max, medium_max]; high: > medium_max. Null cost fails budget filter when band != any."
+
+[filter]
+# Max restaurants forwarded toward the LLM after hard filters (architecture §4.3).
+candidate_cap = 60
+
+[groq]
+# Defaults for Groq OpenAI-compatible Chat Completions (overridable via GROQ_* env).
+base_url = "https://api.groq.com/openai/v1"
+model = "llama-3.3-70b-versatile"
+timeout_seconds = 45
+temperature = 0.2
+max_retries = 2
+# Prompt injection / size limits (architecture §7).
+max_free_text_chars = 2000
+max_candidate_name_chars = 96
+use_json_object = true
+
+[ingestion]
+# Hugging Face split name produced by this dataset.
+split = "train"
+
+[api]
+# First N rows loaded at server startup (Phase 4). Higher values improve neighborhood coverage in the UI
+# location list and filters; lower for faster startup.
+ingest_max_rows = 40000
+# Cap on GET /locations payload size (distinct area + city labels from the loaded slice).
+locations_max_options = 12000
+
+[streamlit]
+# Streamlit Community Cloud (~1 GB RAM). Falls back to [api] keys when absent in code.
+ingest_max_rows = 15000
+locations_max_options = 8000
+cuisine_max_options = 500
+page_title = "Zomato RecSys"
+page_icon = "🍽️"
